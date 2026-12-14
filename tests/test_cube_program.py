@@ -225,6 +225,16 @@ class ValidateProgramTest(unittest.TestCase):
         self.assertRejects({"version": 1, "objects": "ball", "scripts": []}, "objects")
         self.assertRejects({"version": 1, "objects": [{**ball, "color": "red"}], "scripts": []}, r"objects\[0\]\.color")
 
+    def test_objects_may_carry_their_id(self) -> None:
+        """
+        The id the web app gives each object is accepted, and must be text.
+        """
+        ball = {"op": "create", "id": "3f2a", "name": "ball", "face": "FRONT", "x": 32, "y": 32, "color": "#ff0000"}
+
+        validate_program({"version": 1, "objects": [ball], "scripts": []})
+
+        self.assertRejects({"version": 1, "objects": [{**ball, "id": 7}], "scripts": []}, r"objects\[0\]\.id")
+
 
 if __name__ == "__main__":
     unittest.main()

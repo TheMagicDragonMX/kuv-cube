@@ -30,6 +30,12 @@ class CreateCommand(TypedDict):
     Identifies the command.
     """
 
+    id: NotRequired[str]
+    """
+    The object's own id, which stays the same when it is renamed. The web app uses it to keep the object in the
+    user's library of objects; the engine does not use it.
+    """
+
     name: str
     """
     Name of the new object. It must not be taken.
@@ -120,6 +126,7 @@ def apply(world: World, command: CreateCommand) -> None:
 
 create_block: CommandDefinition = {
     "schema": {
+        "id": optional(FIELD["text"]),
         "name": FIELD["text"],
         "face": FIELD["face"],
         "x": FIELD["integer"],
