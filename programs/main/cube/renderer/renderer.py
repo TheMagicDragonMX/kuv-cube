@@ -55,12 +55,6 @@ FULL_BRIGHTNESS: Brightness = {"background": 1, "behindObjects": 1, "objects": 1
 Nothing dimmed: what the renderer uses until it is told otherwise.
 """
 
-DEFAULT_BRIGHTNESS: Brightness = {"background": 1, "behindObjects": 0.4, "objects": 1}
-"""
-What the editor starts with: the background at full intensity until objects are on a face, then softer (40%), so the
-edge between them is easy to see.
-"""
-
 
 def level(value: Any) -> float:
     """

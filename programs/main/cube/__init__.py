@@ -57,7 +57,7 @@ from programs.main.cube.program.program import (
 )
 from programs.main.cube.program.validate_program import validate_program
 from programs.main.cube.program_file.program_file import PROGRAM_FILE_VERSION, LoadedProgramFile, read_program_file
-from programs.main.cube.renderer.renderer import DEFAULT_BRIGHTNESS, Brightness
+from programs.main.cube.renderer.renderer import Brightness
 from programs.main.cube.runtime.scheduler import ScriptError
 from programs.main.cube.state.cube_state import FACE_RESOLUTION, Color, CubeState, Face
 from programs.main.cube.view.panel_layout import scene_of
@@ -75,7 +75,6 @@ __all__ = [
     "CubePlayer",
     "CubePlayerOptions",
     "CubeState",
-    "DEFAULT_BRIGHTNESS",
     "EngineError",
     "Environment",
     "FACE_RESOLUTION",
