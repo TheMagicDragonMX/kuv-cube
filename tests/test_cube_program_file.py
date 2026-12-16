@@ -57,6 +57,17 @@ class ReadProgramFileTest(unittest.TestCase):
         self.assertEqual(loaded["startBackground"], "Background 1")
         self.assertEqual(loaded["brightness"], {"background": 0.5})
 
+    def test_what_the_editor_keeps_in_a_background_is_left_out(self) -> None:
+        """
+        The id and the design of a background are for the web app: the file is accepted and the engine does not get them.
+        """
+        design = {"type": "gradient", "points": [{"x": 0, "y": 63, "color": "#ff0000"}]}
+        background = {"id": "3f2a", "name": "Mist", "images": {"FRONT": RED_FACE}, "design": design}
+
+        loaded = read_program_file({"version": 1, "program": PROGRAM, "environment": {"backgrounds": [background]}})
+
+        self.assertEqual(set(loaded["environment"]["backgrounds"][0]), {"name", "images"})
+
     def test_wrong_version_is_rejected(self) -> None:
         """
         A file of another version is not read.

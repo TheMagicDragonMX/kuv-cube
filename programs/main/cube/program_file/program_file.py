@@ -72,7 +72,8 @@ def read_program_file(value: Any) -> LoadedProgramFile:
 
 def read_environment(value: Any) -> Environment:
     """
-    Checks the environment of a file and turns its pictures into packed colors.
+    Checks the environment of a file and turns its pictures into packed colors. The `id` and `design` a background may
+    carry are for the editor of the web app, so they are left out.
     """
     file = expect_object(value, "environment")
     environment: Environment = {}
